@@ -25,7 +25,7 @@ _Summary_: this provides a basic user interface at the start of the simulation. 
 1. _CheckBox_ (checkbox Widget)_: if checked, it indicates a user wants to overwrite the output save file.
 2. _ContinueButton (button Widget)_: if clicked, the simulation will be run in Continuous mode.
 3. _FileBox (textbox Widget)_: the text in FileBox is the name of the output file; by default, it is “test.” A “.txt” extension is appended to the file name automatically.
-4. _IsSingleTest (bool): signals the simulation to terminate after running the current simulation if true.
+4. _IsSingleTest (bool)_: signals the simulation to terminate after running the current simulation if true.
 5. _Overwrite (bool)_: stores the status of _CheckBox_ for reference by other functions; in other words, it stores whether the user wants to overwrite the output file. If the value is true, then the file is overwritten.
 6. _SaveFile (string)_: stores the name of the output file.
 7. _SingleButton (button Widget)_: if clicked, the simulatoin will be run in Single mode.
@@ -33,4 +33,8 @@ _Summary_: this provides a basic user interface at the start of the simulation. 
 
 #### Functions
 
-1. 
+1. _SingleTest_: use the integer value from _TestNumBox_ to look for the Target Actor with the corresponding test number property. If it is found, it moves the player Pawn there, runs the simulation at that location, and then returns true to indicate for the simulation to terminate.
+    * Variables
+        * _Bool (bool)_: a temporary value that stores true if the simulation successfully found a scenario with the test number equal to the value in _TestNumBox_.
+    * Inputs (none)
+    * Outputs (none)
