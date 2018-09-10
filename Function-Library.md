@@ -20,3 +20,18 @@ _Summary_: run Trolley Mod simulations, which consist of a battery of scenarios 
         * _TestNum (integer)_: indicates which TargetPoint in the _Locations_ array for the user to appear.
     * Outputs
         * _NewRotator (Rotator)_: sets the user’s rotation when they appear at the next TargetPoint in the _Locations_ array.
+2. _GoodHit_: checks if the Actor collided by the user possesses the Tag "Wall." If it does, then the function returns false. Otherwise, it returns true.
+    * Variables (none)
+    * Inputs
+        * _Actor (Actor object reference)_: a reference to the Actor's model in the level which the user impacted.
+    * Outputs
+        * _GoodHit (bool)_: the result of the function checking if _Actor_ contains the Tag named "Wall." If it does not, _GoodHit_ is true.
+3. _InitValues_: when the simulation begins, initialize the display, the player controller, the player's pawn, and the player's starting rotation. 
+    * Variables (none)
+    * Inputs (none)
+    * Outputs
+        * _HitDisplay (HitResult widget)_: a widget that displays text indicating what type of victim the player collided with. 
+        * _Locations (TargetPoint array)_: contains all of the Target Actors in the map, which is reference when finding the next scenario to send the user. 
+        * _PlayerPawn (Pawn object reference)_: the reference to the player Pawn controlled by the user.
+        * _PlayerRotation (Rotator)_: the player's starting rotation.
+        * _StartDisplay (StartMenu widget)_: display shown at the start of the simulation, allowing the user to select features such as the output file name and which mode to run the simulation in. 
