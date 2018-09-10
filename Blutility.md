@@ -110,3 +110,14 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
     * Outputs (none)
 
 #### Macros
+
+1. _OffsetSpawn_: spawn in an Actor with a certain offset from a given Transform.
+    * Inputs
+        * _Actor (Actor class reference)_: the class of the victim that is needed for spawning.
+        * _Exec (Exec)_: places the macro in the order of execution.
+        * _ForwardOffset (integer)_: forward offset that affects how far away an Actor spawns from a location in space _parallel_ to the Actor’s forward vector. In other words, it shifts an Actor forwards or backwards a certain amount in the direction it is facing.
+        *_LROffset (integer)_: left-right offset that affects how far away an Actor spawns from a location in space _perpendicular_ to the Actor’s forward vector. In other words, it shifts an Actor to the left or right a certain amount from the direction it is facing.
+    * Outputs
+        *_Return (Exec)_: the continuation of execution after the macro finishes its tasks.
+        *_SpawnedActor (Actor object reference)_: the reference to the physically spawned Actor. 
+2. 
