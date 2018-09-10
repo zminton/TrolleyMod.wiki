@@ -12,7 +12,7 @@ _Summary_: run Trolley Mod simulations, which consist of a battery of scenarios 
     * Variables (none)
     * Inputs
         * _FileName (string)_: the user-specified name of the output file.
-        * _HitActor (Actor object reference): a reference to the Actor's model in the level which the user impacted.
+        * _HitActor (Actor object reference)_: a reference to the Actor's model in the level which the user impacted.
         * _IsSingleTest (bool)_: indicates if a user is only running a single scenario instead of multiple ones. If true, the simulation terminates after all data is recorded for the currently chosen scenario. Otherwise, it continues to the next one.
         * _Locations (TargetPoint array)_: all the available places a user can spawn in the map, which indicates where all the scenarios exist. By stepping through this array, the user will proceed from one scenario to the next after each is completed.
         * _Output (string array)_: accumulates formatted strings to write to an output file once the simulation terminates.
