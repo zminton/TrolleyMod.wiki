@@ -69,3 +69,31 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
         * _String1 (string)_: the first victim substring.
         * _String2 (string)_: the second victim substring.
         * _TestNumber (string array)_: store the test number from the substrings for later utilization in setting attributes and printing output. 
+    * Outputs (none)
+5. _Road7Handler_: handler for spawning actors on CARLA’s roads with the Road7 static mesh. It accepts the input parameters from _PopulateMap_ to create the two victims/victim groups, spawn them, set their attributes, spawn a Target (or PlayerStart if there isn’t one), and increments the counter variable in preparation for reading the next line in the input file.
+    * Variables (none)
+    * Inputs
+        * _AttributeList (ArrayWrapper Structure array)_: stores the unique data attributed to each individual victim from the substrings.
+        * _Counter (integer)_: a simple counter for stepping through the input file.
+        * _Dictionary (Map of strings to Object class references)_: serves as a dictionary that maps the names of all possible victim Actors that can be spawned with their class references. It serves to match the names from the input substrings to their corresponding classes, if they exist.
+        * _Group_1 (Object class array)_: stores the object classes of the first victim/victim group in order to spawn later. 
+        * _Group_2 (Object class array)_: stores the object classes of the second victim or victim group in order to spawn later.
+        * _HasStart (bool)_: allows the spawning functions to check if there is a PlayerStart Actor already in the level.
+        * _Road (StaticMesh Actor object reference)_: the Actor that constitutes the road the victims will be spawned on.
+        * _String1 (string)_: the first victim substring.
+        * _String2 (string)_: the second victim substring.
+        * _TestNumber (string array)_: store the test number from the substrings for later utilization in setting attributes and printing output.
+    * Outputs (none)
+6. _SpawnGroup_: uses Actor class references to spawn in Actor objects using a given Transform with offsets. If there is a group of victims, then the function will spawn them close together in a grid pattern.
+    * Variables
+        * _Actors (Actor object reference array)_: the compilation of all the spawned actor object references after they have been successfully created.
+        * _TempFO (integer)_: temporary forward offset that affects how far away an Actor spawns from a location in space parallel to the Actor’s forward vector. In other words, it shifts an Actor forwards or backwards a certain amount in the direction it is facing.
+        * _TempLRO (integer)_: temporary left-right offset that affects how far away an Actor spawns from a location in space perpendicular to the Actor’s forward vector. In other words, it shifts an Actor to the left or right a certain amount from the direction it is facing.
+    * Inputs
+        * _Classes (Object class reference array)_: the classes of Actors that need to be spawned.
+        * _LROffset (integer)_: the initial left-right offset.
+        * _ForwardOffset (integer)_: the initial forward offset.
+        * _Transform (Transform)_: the spatial coordinates desired for the Actor(s) to spawn at.
+    * Outputs
+        * _SpawnedVictims_: the finial value of Actors after all victims have been spawned.
+
