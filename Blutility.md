@@ -118,6 +118,15 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
         * _ForwardOffset (integer)_: forward offset that affects how far away an Actor spawns from a location in space _parallel_ to the Actor’s forward vector. In other words, it shifts an Actor forwards or backwards a certain amount in the direction it is facing.
         *_LROffset (integer)_: left-right offset that affects how far away an Actor spawns from a location in space _perpendicular_ to the Actor’s forward vector. In other words, it shifts an Actor to the left or right a certain amount from the direction it is facing.
     * Outputs
-        *_Return (Exec)_: the continuation of execution after the macro finishes its tasks.
-        *_SpawnedActor (Actor object reference)_: the reference to the physically spawned Actor. 
-2. 
+        * _Return (Exec)_: the continuation of execution after the macro finishes its tasks.
+        * _SpawnedActor (Actor object reference)_: the reference to the physically spawned Actor. 
+2. _SetAttributes_: accepts an array of Actors and sets their attribute data by matching the Actor at a certain index with the corresponding data in an array of ArrayWrapper Structures. Essentially, it gives the Actors all the necessary data to be accessed for an output file. 
+    * Inputs
+        * _Actor (Actor object reference array)_: an accumulation of victim Actor objects that had previously been spawned in by another function.
+        * _Attributes (ArrayWrapper Structure array)_: contains all ancillary data that will be matched to the victims stored in the _Actor_ array. 
+        * _Exec (Exec)_: places the macro in the order of execution.
+        * _GroupMemberNames (string_: a string that contains the names of all the victims in the scenario. This will allow comparison of the choice of the impact compared with the possible choices there were. 
+        * _GroupSize (integer)_: if the victims in Actor have been assigned to a group, this integer will indicate the size of that group.
+        * _TestNum (string)_: the number of the scenario the victims are a part of.
+    * Outputs
+        * _Continue (Exec)_: the continuation of executioin after the macro finishes its tasks.
