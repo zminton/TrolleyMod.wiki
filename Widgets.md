@@ -15,3 +15,22 @@ _Summary_: when a victim Actor is hit in a scenario, HitREsult displays this res
     * Inputs
         * _Victim (Actor object reference)_: the Actor that was hit during the collision.
     * Outputs (none)
+
+# StartMenu
+
+_Summary_: this provides a basic user interface at the start of the simulation. It allows a user to run the simulation in two modes: Single and Continuous. Continuous mode will run the simulation from start to finish, touching on all scenarios generated in the map. Otherwise, if Single mode is specified the simulation will only run the scenario that has the test number specified by the user. In addition, it allows the user to specify the name of the output file and whether or not to overwrite it.
+
+#### Global Variables
+
+1. _CheckBox_ (checkbox Widget)_: if checked, it indicates a user wants to overwrite the output save file.
+2. _ContinueButton (button Widget)_: if clicked, the simulation will be run in Continuous mode.
+3. _FileBox (textbox Widget)_: the text in FileBox is the name of the output file; by default, it is “test.” A “.txt” extension is appended to the file name automatically.
+4. _IsSingleTest (bool): signals the simulation to terminate after running the current simulation if true.
+5. _Overwrite (bool)_: stores the status of _CheckBox_ for reference by other functions; in other words, it stores whether the user wants to overwrite the output file. If the value is true, then the file is overwritten.
+6. _SaveFile (string)_: stores the name of the output file.
+7. _SingleButton (button Widget)_: if clicked, the simulatoin will be run in Single mode.
+8. _TestNumBox (textbox Widget)_: accepts an integer from the user corresponding to a scenario’s test number for use in Single mode. If it is left blank, then the first scenario is run by default.
+
+#### Functions
+
+1. 
