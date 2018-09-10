@@ -104,3 +104,9 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
     * Inputs (none)
     * Outputs
         * _Dictionary (Map of strings to Object class references)_: the final, completed Map of victim display names to class references.
+8. _WipeMap_: finds all Actors on the map with the Tag "BlutilityBorn" (which indicates they were spawned in by ScenarioGen) and deletes them.
+    * Variables (none)
+    * Inputs (none)
+    * Outputs (none)
+
+#### Macros
