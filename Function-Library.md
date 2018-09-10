@@ -43,3 +43,9 @@ _Summary_: run Trolley Mod simulations, which consist of a battery of scenarios 
         * _HitActor (Actor object reference)_: the last Actor that the user had collided with.
         * _Output (string array)_: stores the data text in its final format before being written to an output file.
     * Outputs (none)
+5. _Warp_: receives a TargetPoint Actor, moves the user to the location of that Actor, and sets the rotation of that user’s Pawn. 
+    * Variables (none)
+    * Inputs
+        * _Destination (TargetPoint object reference)_: the next location to move the user toward.
+        * _Player (Pawn object reference)_: the Pawn the user controls. 
+    * Outputs (none)
