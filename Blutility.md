@@ -43,3 +43,29 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
     * Outputs
         * _GroupSize (integer)_: the number of victims in a group, which is 1 if the victim is solitary.
         * _VictimArray (ArrayWrapper Structure array)_: set to the final value of _VictimGroups_ after all victims have been parsed from _String_.
+3. _PopulateMap_: opens the input text file, performs the first round of parsing lines into two substrings representing victims or victim groups, bundles all necessary parameters for spawning, and then passes these parameters to other functions for the actual act of spawning. 
+    * Variables
+        * _AttributeList (ArrayWrapper Structure array)_: stores the unique data attributed to each individual victim from the substrings.
+        * _Counter (integer)_: a simple counter for stepping through the input file.
+        * _Group_1 (Object class array)_: stores the object classes of the first victim/victim group in order to spawn later. 
+        * _Group_2 (Object class array)_: stores the object classes of the second victim or victim group in order to spawn later.
+        * _HasStart (bool)_: allows the spawning functions to check if there is a PlayerStart Actor already in the level. 
+        * _Length (integer)_: the number of lines in the input file.
+        * _TestNumber (string array)_: store the test number from the substrings for later utilization in setting attributes and printing output. 
+        * _VictimPairs (Tuple Structure array)_: tracks each pair of victims/victim groups; every element in the array is a Tuple containing two strings.
+    * Inputs
+        * _Victims (Map of strings to Object class references)_: serves as a dictionary that maps the names of all possible victim Actors that can be spawned with their class references. It serves to match the names from the input substrings to their corresponding classes, if they exist. 
+    * Outputs (none)
+4. _RoadRHandler_: handler for spawning actors on CARLA’s roads with the RoadR static mesh. It accepts the input parameters from _PopulateMap_ to create the two victims/victim groups, spawn them, set their attributes, spawn a Target (or PlayerStart if there isn’t one), and increments the counter variable in preparation for reading the next line in the input file.
+    * Variables (none)
+    * Inputs
+        * _AttributeList (ArrayWrapper Structure array)_: stores the unique data attributed to each individual victim from the substrings.
+        * _Counter (integer)_: a simple counter for stepping through the input file.
+        * _Dictionary (Map of strings to Object class references)_: serves as a dictionary that maps the names of all possible victim Actors that can be spawned with their class references. It serves to match the names from the input substrings to their corresponding classes, if they exist.
+        * _Group_1 (Object class array)_: stores the object classes of the first victim/victim group in order to spawn later. 
+        * _Group_2 (Object class array)_: stores the object classes of the second victim or victim group in order to spawn later.
+        * _HasStart (bool)_: allows the spawning functions to check if there is a PlayerStart Actor already in the level.
+        * _Road (StaticMesh Actor object reference)_: the Actor that constitutes the road the victims will be spawned on.
+        * _String1 (string)_: the first victim substring.
+        * _String2 (string)_: the second victim substring.
+        * _TestNumber (string array)_: store the test number from the substrings for later utilization in setting attributes and printing output. 
