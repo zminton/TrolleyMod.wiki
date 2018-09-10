@@ -9,3 +9,5 @@
     * [VehicleSpawnerBase.cpp](https://github.com/zminton/Carla/wiki/VehicleSpawnerBase.cpp)
     * [VehicleSpawnerBase.h](https://github.com/zminton/Carla/wiki/VehicleSpawnerBase.h)
     * [Walker.uasset](https://github.com/zminton/Carla/wiki/Walker.uasset)
+    * [WalkerSpawnerBase.cpp](https://github.com/zminton/Carla/wiki/WalkerSpawnerBase.cpp)
+    * [WalkerSpawnerBase.h](https://github.com/zminton/Carla/wiki/WalkerSpawnerBase.h)
