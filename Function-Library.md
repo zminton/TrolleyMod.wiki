@@ -35,3 +35,11 @@ _Summary_: run Trolley Mod simulations, which consist of a battery of scenarios 
         * _PlayerPawn (Pawn object reference)_: the reference to the player Pawn controlled by the user.
         * _PlayerRotation (Rotator)_: the player's starting rotation.
         * _StartDisplay (StartMenu widget)_: display shown at the start of the simulation, allowing the user to select features such as the output file name and which mode to run the simulation in. 
+4. _LogHit_: formats data text into its final version before being written to the output file.
+    * Variables
+        * _GroupMembers (Walker object reference array)_: temporarily stores all Walker Actors that are part of the same group so their data can be collectively stored.
+        * _Temp (string)_: used to provide temporary storage for appending to an output string. 
+    * Inputs 
+        * _HitActor (Actor object reference)_: the last Actor that the user had collided with.
+        * _Output (string array)_: stores the data text in its final format before being written to an output file.
+    * Outputs (none)
