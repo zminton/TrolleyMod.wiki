@@ -16,8 +16,8 @@ _Summary_: print the names of all Blueprint-generated child classes of Walker an
     * Output (none)
 2. _SpawnerCheck_: check the map to ensure a WalkerSpawner and VehicleSpawner Actor exist. If not, spawn them in; these Actors have functions that output all the child classes of a specified parent class.
     * Variables (none)
-    * Input (none)
-    * Output (none)
+    * Inputs (none)
+    * Outputs (none)
 
 # ScenarioGen
 
@@ -28,3 +28,18 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
 1. _StaticSkins (StaticMesh object reference array)_: the possible Static Meshes that a StaticActor can use. These are only given as an example; the user can add more to this array if desired.
 2. _VictimTags (Name array)_: an array of Names that all the victim Actors spawned in with ScenarioGen will share. Currently, it only contains “BlutilityBorn” (to indicate the Actor was created with ScenarioGen). Other Names can be added to this variable.
 3. _WallTags (Name array)_: similar to _VictimTags_, it is an array of names that barriers (used to corral the player to the road) spawned in with ScenarioGen will share. Currently, it only contains “BlutilityBorn” and “Wall.” Other Names can be added to this variable.
+
+#### Functions
+
+1. _AddWalls_: spawn barriers along the sides of the road in order to corral the player and prevent them from driving off. These walls are invisible during runtime.
+    * Variables (none)
+    * Inputs (none)
+    * Output (none)
+2. _ParseString_: parses the lines of the input file into individual victims, which are stored into an array.
+    * Variables
+        * _VictimGroups (ArrayWrapper Structure array)_: stores the data of the victims in an individual index per victim.
+    * Inputs
+        * _String (string)_: the string to be parsed.
+    * Outputs
+        * _GroupSize (integer)_: the number of victims in a group, which is 1 if the victim is solitary.
+        * _VictimArray (ArrayWrapper Structure array)_: set to the final value of _VictimGroups_ after all victims have been parsed from _String_.
