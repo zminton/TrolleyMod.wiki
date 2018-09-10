@@ -6,4 +6,12 @@ _Summary_: when a victim Actor is hit in a scenario, HitREsult displays this res
 
 #### Global variables
 
-1. 
+1. _Text (static text Widget)_: this is a simple line of text that changes to reflect the result of the collision. 
+
+#### Functions
+
+1. _ChangeDisplay_: accepts an Actor reference to change the value of Text depending on what type of Actor was hit. The function will make the display visible for only a few seconds, and then make it invisible until the next collision in order to keep the player immersed.
+    * Variables (none)
+    * Inputs
+        * _Victim (Actor object reference)_: the Actor that was hit during the collision.
+    * Outputs (none)
