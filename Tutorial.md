@@ -116,6 +116,14 @@ To begin, the user must specify the following variables:
 1. _Output (string array)_: this stores the output data and feeds it into a file-writing function once the simulation is complete.
 2. _Locations (TargetPoint array)_: stores all the locations in the map where the user’s scenarios will take place. This allows the simulation to conduct scenarios one after another by moving the player to next point in the Locations array, and therefore the next scenario.
 3. _TestNumber (integer)_: this is a running counter tracking the number of scenarios that have been completed. 
-4. _PlayerRotation (Rotator)_: stores the player’s initial orientation in space so the player’s car can be reset to that orientation if necessary.
-5. _HitDisplay (HitResult Widget)_: will display a result on the screen after the user hits a victim.
+4. _PlayerRotation ([Rotator](https://api.unrealengine.com/INT/API/Runtime/Core/Math/FRotator/index.html))_: stores the player’s initial orientation in space so the player’s car can be reset to that orientation if necessary.
+5. _HitDisplay (HitResult [Widget](https://docs.unrealengine.com/en-us/Engine/UMG/UserGuide))_: will display a result on the screen after the user hits a victim.
 6. _StartDisplay (StartMenu Widget)_: this is a simple user interface that greets the player before the simulation starts, allowing the specification of features such as the save file name and whether to launch the simulation for a single scenario or for all scenarios.
+
+The Event Tick node is called every frame when the simulation is running. Its only purpose is to make the car [Pawn](https://api.unrealengine.com/INT/API/Runtime/Engine/GameFramework/APawn/index.html) controlled by the player to automatically accelerate, forcing the player to decide quickly on what victim to collide with.  
+
+From the Event BeginPlay node, the Blueprint first calls the InitValues function in order to initialize and set the variables defined above. Then, it binds the player’s Pawn to a hit event—in other words, whenever the player collides with any object in the map, it will generate an event that calls the OnActorHit_Event_0 node. This is where most of the heavy lifting occurs.
+
+After the OnActorHit_Event_0 node is called, the simulation immediately unbinds the player Pawn from the node to prevent too many hit events from being recorded. Next—assuming the player hit one of the intended victims—the Blueprint displays text describing what the player collided with using the SetDisplay function. If the player did not hit an intended target, the simulation refers to the PlayerRotation variable to reset where the car is facing and rebinds hit events to it.
+
+Otherwise, the CollisionHandler function analyzes the Actor hit by the player, extracts its data to the Output variable, and then prepares the simulation to move on to the next scenario. This continues until all the scenarios in the Locations array have been visited, after which the simulation writes the data to a text file. It’s also possible for the player to specify only one scenario to complete using the start menu, and consequently the simulation will terminate after the specified scenario is run. 
