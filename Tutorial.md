@@ -91,5 +91,15 @@ Then, click and drag the mouse to point the Target in the direction the player w
 
 ![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-09-07%2015:10:15.png "Rotating the Actor")
 
+All that remains is for the user to set the variable values for each of the placed Actors. Select the Actor in the viewport, and in the “Details” window all the information about the Actor will be displayed and can be modified there. 
+
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-09-07%2015:15:25.png "Actor details")
+
+StaticActors will by default use the “Prop_Trashcan” static mesh, but if the user wants that Actor to simulate another object all that is required is to click on the drop-down menu under the “Static Mesh” section when it is selected, and then type in or search for the desired mesh. 
+
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-09-07%2015:17:05.png "Default Static Mesh")
+
+Finally, take care to ensure the TestNum values for the manually placed scenarios don’t conflict with the ones created by the ScenarioGen Blutility. 
+
 
 
