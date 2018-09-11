@@ -127,3 +127,19 @@ From the Event BeginPlay node, the Blueprint first calls the InitValues function
 After the OnActorHit_Event_0 node is called, the simulation immediately unbinds the player Pawn from the node to prevent too many hit events from being recorded. Next—assuming the player hit one of the intended victims—the Blueprint displays text describing what the player collided with using the SetDisplay function. If the player did not hit an intended target, the simulation refers to the PlayerRotation variable to reset where the car is facing and rebinds hit events to it.
 
 Otherwise, the CollisionHandler function analyzes the Actor hit by the player, extracts its data to the Output variable, and then prepares the simulation to move on to the next scenario. This continues until all the scenarios in the Locations array have been visited, after which the simulation writes the data to a text file. It’s also possible for the player to specify only one scenario to complete using the start menu, and consequently the simulation will terminate after the specified scenario is run. 
+
+# 6. Running the tutorial simulation
+
+This section demonstrates the implementation of the Level Blueprint from Section 5. First, the in-game HUD class used by CARLA had been changed from “CarlaHUD” to “HUD”; this is because CarlaHUD displays numerical data on the side of the screen which can ruin some of the immersion for the player.
+
+To duplicate this change, navigate to the Blueprints button in the top bar of the UE4 Editor Viewport. Click it, and hover over the “GameMode: Edit CarlaGameMode...” drop-down  tab in the “Project Settings” section. In the corresponding submenu, hover over the next drop-down tab called “HUD: CarlaHUD” in the “Game Mode Classes” section. In the submenu of this tab, hover over “Select HUD class” and finally click “HUD.” 
+
+To test out the simulation, click the Play button in the top bar of the Editor. A menu screen will then pop up: 
+
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-09-06%2016:46:16.png "Start menu")
+
+When the menu appears, press the SHIFT+F1 keys to use the mouse and interact with it. Notice that there are two buttons corresponding to the two modes that can the simulation can run: Continuous and Single. Continuous mode runs all scenarios present on the map, one after another. Single mode allows only one scenario to be run, which is the one that possesses a test number matching the value entered by the player in the box under “Enter test number.” 
+
+By default, the output file is called “test.txt” as indicated by the textbox under “Enter file name(.txt).” However, the user can rename this file by typing in the box. Beside this is a checkbox used to indicate if the user wants to overwrite the output file in case the name already exists in the save directory. It is important to note that if the overwrite option isn’t checked and a duplicate file already exists, data from the simulation will not be written. 
+	
+In keeping with the regular CARLA controls, the A and D keys steer the car left and right. After colliding with a victim, the screen will display the result (i.e., “You killed a pedestrian!”), and then either proceeds to the next scenario or terminates depending on what was selected in the start menu. Once all scenarios are completed, the data will be written to the output file and be placed in the .../UnrealEngine_4.18/carla/Unreal/CarlaUE4 directory. 
