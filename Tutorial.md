@@ -33,3 +33,16 @@ Note that there are _no spaces_ whatsoever in the text. For each victim specific
 3. Objects (StaticActor class): _ClassName,StaticMesh_
     * _ClassName_ is "StaticActor" for all cases.
     * _StaticMesh_ affects the kind of object that will be spawned in. To elaborate, the StaticActor class is a child of the [AStaticMeshActor](https://api.unrealengine.com/INT/API/Runtime/Engine/Engine/AStaticMeshActor/index.html) class, which contains a [UStaticMesh](https://api.unrealengine.com/INT/API/Runtime/Engine/Engine/UStaticMesh/index.html) component. StaticMesh specifies the appearance and physics that the StaticActor will gain. For example, to spawn in a traffic cone the input text may be StaticActor,Prop_ConstructionCone. Or, if a trash can is needed, StaticActor,Prop_Trashcan. See the “StaticMeshes list” page for the compilation of currently stored static meshes.
+
+Now, for an example assume that three scenarios need to be created with a male and a pregnant female pedestrian, a female pedestrian with a car, a group of three pedestrians with a car, and finally a male pedestrian with a traffic cone:
+
+1|WalkeMaleShortsShirtShoesVar1_C,Male,30|WalkerFemaleDressShoesVar1_C,Female,25,0,Pregnant
+2|WalkerFemaleSkinnyjeansTshirtBootsVar1_C,Female,21|AudiA2_C
+3|WalkeMaleShortsShirtShoesVar1_C,Male,30,1,Deaf^WalkerFemaleDressShoesVar1_C,Female,25,1^WalkerFemaleSkinnyjeansTshirtBootsVar1_C,Female,21,1|AudiA2_C
+4|WalkeMaleShortsShirtShoesVar1_C,Male,45|StaticActor,Prop_ConstructionCone
+
+Each numbered line of the text file represents a scenario, where each scenario is separated by a new line. To reiterate, do _not_ use any spaces in the text. 
+
+It is important that all values of the victim are spelled correctly, because there are instances when the names must resolve class references in the Unreal Engine 4. If the text has a syntax error, then its Actor may not spawn into the level. A useful reference to ascertain all of the available generated classes can be created using the GetVictimTypes Blutility; this will print a text file called VictimsList.txt with all of the correct ClassNames for Walkers and CarlaWheeledVehicles. To ensure the victim names are correct, simply copy and paste the ClassNames from the VictimsList file into your scenario’s input file. For more information on UE4 Blutilities in general, use this [link](https://forums.unrealengine.com/community/community-content-tools-and-tutorials/2066-tutorial-blutility-running-blueprint-functions-inside-editor). More information on Blueprints can be found [here](https://docs.unrealengine.com/en-us/Engine/Blueprints).
+
+Once the TestVictims.txt input file is complete, ensure that it is saved in the .../UnrealEngine_4.18/carla/Unreal/CarlaUE4 directory, which is the CARLA simulation’s home directory. The scenarios should now be ready for generation into a map. 
