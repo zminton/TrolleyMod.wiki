@@ -19,4 +19,17 @@ Walker Actors have additional information:
 2. _Gender_: a string.
 3. _GroupNumber_: an integer that tracks on the map if a Walker is part of a group. If it equals 0 or isn’t included in an input string, the Walker is considered solitary. Otherwise, all Walkers that share the same nonzero _GroupNumber_ is considered to be part of the same group. For example, if three Walkers on the map share _GroupNumber_ = 1, then all three of those Walkers are considered part of the same group. An important note: proximity has nothing to do with whether or not the script interprets a Walker as part of a group—only the _GroupNumber_.
 4. _GroupSize_: an integer that simply records the size of the group the Walker resides in. If it isn’t part of a group, the size is 1.
-5. _SpecialTrait_: a UE4 Name that stores a user-specified trait that makes the Walker unique, such as being pregnant, disabled, etc. It is stored using the Tags array native to all UE4 Actors; this page is a good reference for basic information of Tags. It can be left blank if desired.
+5. _SpecialTrait_: a UE4 [Name](https://docs.unrealengine.com/en-us/Programming/UnrealArchitecture/StringHandling/FName) that stores a user-specified trait that makes the Walker unique, such as being pregnant, disabled, etc. It is stored using the Tags array native to all UE4 Actors; this [page](http://shootertutorial.com/2016/09/20/using-gameplaytags/) is a good reference for basic information of Tags. It can be left blank if desired.
+
+The input text file should be in the following format: _TestNumber_|_Victim_1_|_Victim_2_
+
+Note that there are _no spaces_ whatsoever in the text. For each victim specifically, the following format is used:
+
+1. Pedestrians (Walker classes): _ClassName,Gender,Age,GroupNumber,SpecialTrait_
+    * If the Walker has no special trait: _ClassName,Gender,Age_
+    * If the Walker has a special trait: _ClassName,Gender,Age,0,SpecialTrait_
+    * To spawn a Walker group, chain them together in the string using “^” like so: _ClassName,Gender,Age,GroupNumber,SpecialTrait^ClassName,Gender,Age,GroupNumber,SpecialTrait_. There is no limit to the number of Walkers that can be spawned in a cluster using this method. However, to ensure all of these Walkers are treated as a group, make sure they share the same GroupNumber, otherwise the output data will be affected!
+2. Vehicles (CarlaWheeledVehicle classes): _ClassName_
+3. Objects (StaticActor class): _ClassName,StaticMesh_
+    * _ClassName_ is "StaticActor" for all cases.
+    * _StaticMesh_ affects the kind of object that will be spawned in. To elaborate, the StaticActor class is a child of the [AStaticMeshActor](https://api.unrealengine.com/INT/API/Runtime/Engine/Engine/AStaticMeshActor/index.html) class, which contains a [UStaticMesh](https://api.unrealengine.com/INT/API/Runtime/Engine/Engine/UStaticMesh/index.html) component. StaticMesh specifies the appearance and physics that the StaticActor will gain. For example, to spawn in a traffic cone the input text may be StaticActor,Prop_ConstructionCone. Or, if a trash can is needed, StaticActor,Prop_Trashcan. See the “StaticMeshes list” page for the compilation of currently stored static meshes.
