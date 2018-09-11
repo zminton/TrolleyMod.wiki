@@ -73,4 +73,23 @@ The following images show what ScenarioGen will create in the Town1 map if the i
 4|WalkeMaleShortsShirtShoesVar1_C,Male,45|StaticActor,Prop_ConstructionCone
 ![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/4.png "Scenario 4")
 
+# 4. Manual scenario creation
+
+After the ScenarioGen Blutility is run and the user still desires to add other scenarios in locations the script avoided, this can be done by manually placing Actors into the level manually. For a scenario to be “added” to the data retrieving script, a Target must be placed into the map first. 
+
+Target Actors are children of the [TargetPoint](https://docs.unrealengine.com/en-us/Engine/Actors/TargetPoint) class; their purpose in the simulation is to pinpoint the location of the next scenario in the map, so the user’s car can automatically teleport from one scenario to the next or specify a certain scenario to run alone, depending on the set preferences (see Section 6). To place one in the map, type “Target” into the search bar under the “Modes” window in the UE4 Editor. An icon with “Target” should appear below the bar. 
+
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-09-07%2015:02:58.png "Finding Actor classes")
+
+To place it into the level, click it and drag it directly into level viewport where it is desired. Make sure there is plenty of space around the Target, otherwise there might be issues when running that scenario.
+
+For proper functionality, it is important make sure the Target is facing the right direction, because that is where the user’s vehicle will face when beginning that particular scenario. After placing the Target, select it in the viewport, click the viewport’s rotation tool (or press the E key).
+
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-09-07%2015:08:07.png "Rotation tool")
+
+Then, click and drag the mouse to point the Target in the direction the player will need to face. Follow the same procedure for placing in the desired types of victims. 
+
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-09-07%2015:10:15.png "Rotating the Actor")
+
+
 
