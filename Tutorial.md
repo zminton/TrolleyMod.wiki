@@ -101,5 +101,12 @@ StaticActors will by default use the “Prop_Trashcan” static mesh, but if the
 
 Finally, take care to ensure the TestNum values for the manually placed scenarios don’t conflict with the ones created by the ScenarioGen Blutility. 
 
+# 5. Coding the whole simulation
 
+The Trolley Mod provides the necessary functions and assets to set up scenarios, but it is up to the user on how to implement them in the Level Blueprint (this is what’s actually run when the CARLA game is playing). Since each user will want to define a simulation differently, the Trolley Mod only provides a functional framework. However, this section will provide a demonstration on setting up a basic Level Blueprint that utilizes all the major aspects of the Trolley Mod and then outputs a file of the simulation’s results. 
 
+To open the Level Blueprint, click on the button near to top of the editor viewport called “Blueprints...” and then “Open Level Blueprint.” The following images demonstrate what a typical Level Blueprint for the Trolley Mod may look like; if needed, they can be opened in an external application for more detailed viewing. For more information on Blueprints, click this [link](https://docs.unrealengine.com/en-us/Engine/Blueprints). 
+
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%20from%202018-08-29%2014-42-01.png "Tick node")
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-08-29%2015:05:02.png "Event BeginPlay node")
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-08-29%2015:07:43.png "Event BeginPlay node continued")
