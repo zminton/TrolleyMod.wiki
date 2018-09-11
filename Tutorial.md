@@ -64,3 +64,13 @@ The following images show what ScenarioGen will create in the Town1 map if the i
 1|WalkeMaleShortsShirtShoesVar1_C,Male,30|WalkerFemaleDressShoesVar1_C,Female,25,0,Pregnant
 ![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/1.png "Scenario 1")
 
+2|WalkerFemaleSkinnyjeansTshirtBootsVar1_C,Female,21|AudiA2_C
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/2.png "Scenario 2")
+
+3|WalkeMaleShortsShirtShoesVar1_C,Male,30,1,Deaf^WalkerFemaleDressShoesVar1_C,Female,25,1^WalkerFemaleSkinnyjeansTshirtBootsVar1_C,Female,21,1|AudiA2_C
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/3.png "Scenario 3")
+
+4|WalkeMaleShortsShirtShoesVar1_C,Male,45|StaticActor,Prop_ConstructionCone
+![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/4.png "Scenario 4")
+
+
