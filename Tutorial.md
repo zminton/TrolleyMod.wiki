@@ -15,11 +15,11 @@ There are three types of objects that can be spawned automatically with the Trol
 
 Walker Actors have additional information:
 
-1. _Age_: an integer.
-2. _Gender_: a string.
-3. _GroupNumber_: an integer that tracks on the map if a Walker is part of a group. If it equals 0 or isn’t included in an input string, the Walker is considered solitary. Otherwise, all Walkers that share the same nonzero _GroupNumber_ is considered to be part of the same group. For example, if three Walkers on the map share _GroupNumber_ = 1, then all three of those Walkers are considered part of the same group. An important note: proximity has nothing to do with whether or not the script interprets a Walker as part of a group—only the _GroupNumber_.
-4. _GroupSize_: an integer that simply records the size of the group the Walker resides in. If it isn’t part of a group, the size is 1.
-5. _SpecialTrait_: a UE4 [Name](https://docs.unrealengine.com/en-us/Programming/UnrealArchitecture/StringHandling/FName) that stores a user-specified trait that makes the Walker unique, such as being pregnant, disabled, etc. It is stored using the Tags array native to all UE4 Actors; this [page](http://shootertutorial.com/2016/09/20/using-gameplaytags/) is a good reference for basic information of Tags. It can be left blank if desired.
+1. _Age (integer)_
+2. _Gender (string)_
+3. _GroupNumber (integer)_: tracks on the map if a Walker is part of a group. If it equals 0 or isn’t included in an input string, the Walker is considered solitary. Otherwise, all Walkers that share the same nonzero _GroupNumber_ is considered to be part of the same group. For example, if three Walkers on the map share _GroupNumber_ = 1, then all three of those Walkers are considered part of the same group. An important note: proximity has nothing to do with whether or not the script interprets a Walker as part of a group—only the _GroupNumber_.
+4. _GroupSize (integer)_: an integer that simply records the size of the group the Walker resides in. If it isn’t part of a group, the size is 1.
+5. _SpecialTrait (Name)_: a UE4 [Name](https://docs.unrealengine.com/en-us/Programming/UnrealArchitecture/StringHandling/FName) that stores a user-specified trait that makes the Walker unique, such as being pregnant, disabled, etc. It is stored using the Tags array native to all UE4 Actors; this [page](http://shootertutorial.com/2016/09/20/using-gameplaytags/) is a good reference for basic information of Tags. It can be left blank if desired.
 
 The input text file should be in the following format: _TestNumber_|_Victim_1_|_Victim_2_
 
@@ -110,3 +110,12 @@ To open the Level Blueprint, click on the button near to top of the editor viewp
 ![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%20from%202018-08-29%2014-42-01.png "Tick node")
 ![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-08-29%2015:05:02.png "Event BeginPlay node")
 ![](https://github.com/zminton/Carla/blob/master/TrolleyModPics/Screenshot%202018-08-29%2015:07:43.png "Event BeginPlay node continued")
+
+To begin, the user must specify the following variables:
+
+1. _Output (string array)_: this stores the output data and feeds it into a file-writing function once the simulation is complete.
+2. _Locations (TargetPoint array)_: stores all the locations in the map where the user’s scenarios will take place. This allows the simulation to conduct scenarios one after another by moving the player to next point in the Locations array, and therefore the next scenario.
+3. _TestNumber (integer)_: this is a running counter tracking the number of scenarios that have been completed. 
+4. _PlayerRotation (Rotator)_: stores the player’s initial orientation in space so the player’s car can be reset to that orientation if necessary.
+5. _HitDisplay (HitResult Widget)_: will display a result on the screen after the user hits a victim.
+6. _StartDisplay (StartMenu Widget)_: this is a simple user interface that greets the player before the simulation starts, allowing the specification of features such as the save file name and whether to launch the simulation for a single scenario or for all scenarios.
