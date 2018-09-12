@@ -1,4 +1,5 @@
 * [Home](https://github.com/zminton/Carla/wiki)
+* [Installation and setup](https://github.com/zminton/Carla/wiki/Installation-and-Setup)
 * Trolley Mod assets
     * [Actors](https://github.com/zminton/Carla/wiki/Actors)
     * [Blutilities](https://github.com/zminton/Carla/wiki/Blutility)
