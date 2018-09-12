@@ -1,6 +1,6 @@
 1. Follow the instructions in CARLA's [documentation](https://carla.readthedocs.io/en/stable/how_to_build_on_linux/) to install the Unreal 4 Engine (version 4.18) and build the CARLA project from the source for Linux.
     * _Make certain CARLA and all its dependencies work before proceeding_.
 2. Install [VictoryPlugin](https://github.com/EverNewJoy/VictoryPlugin) for UE4. For more information on Plugins and their installation, look [here](https://docs.unrealengine.com/en-us/Programming/Plugins).
-3. Download or clone the Trolley Mod into the CARLA project folder. If the user cloned the CARLA repository into a directory named UnrealEngine_4.18 as outlined in the CARLA documentation, then the Trolley Mod files should be in .../UnrealEngine_4.18/carla/Unreal/CarlaUE4.
+3. Merge the Trolley Mod into the CARLA project folder. If the user cloned the CARLA repository into a directory named UnrealEngine_4.18 as outlined in the CARLA documentation, then the Trolley Mod files should be placed in .../UnrealEngine_4.18/carla/Unreal/CarlaUE4.
 4. Enable Blutilities to be run on the UE4. After opening the UE4 Editor, click the "Edit" tab in the top left of the viewport, and then click "Editor Preferences..." Under the "Experimental" section, check the box beside "Editor Utility Blueprints (Blutility)."
 5. Congratulations! The Trolley Mod is now ready to run.
