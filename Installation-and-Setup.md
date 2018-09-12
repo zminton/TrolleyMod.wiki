@@ -1,3 +1,4 @@
 1. Follow the instructions in CARLA's [documentation](https://carla.readthedocs.io/en/stable/how_to_build_on_linux/) to install the Unreal 4 Engine (version 4.18) and the CARLA plugin for Linux.
 2. Install [VictoryPlugin](https://github.com/EverNewJoy/VictoryPlugin) for UE4. For more information on Plugins and their installation, look [here](https://docs.unrealengine.com/en-us/Programming/Plugins).
-3. Download or clone the Trolley Mod into the CARLA project folder. If the user named the directories as outlined in the CARLA documentation, then this should be in .../UnrealEngine_4.18/carla/Unreal/CarlaUE4
+3. Download or clone the Trolley Mod into the CARLA project folder. If the user cloned the CARLA repository into a directory named UnrealEngine_4.18 as outlined in the documentation, then the Trolley Mod files should be in .../UnrealEngine_4.18/carla/Unreal/CarlaUE4.
+4. 
