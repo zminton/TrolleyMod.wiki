@@ -1,0 +1,2 @@
+1. Follow the instructions in CARLA's [documentation](https://carla.readthedocs.io/en/stable/how_to_build_on_linux/) to install the Unreal 4 Engine (version 4.18) and the CARLA plugin for Linux.
+2. Install [VictoryPlugin](https://github.com/EverNewJoy/VictoryPlugin) for UE4. For more information on Plugins and their installation, look [here](https://docs.unrealengine.com/en-us/Programming/Plugins).
