@@ -3,8 +3,9 @@
 2. Install [VictoryPlugin](https://github.com/EverNewJoy/VictoryPlugin) for UE4. For more information on Plugins and their installation, look [here](https://docs.unrealengine.com/en-us/Programming/Plugins).
 3. Merge the Trolley Mod into the CARLA project folder; it contains modified CARLA assets that must replace the local assets with the same name for the Trolley Mod to work. If the user cloned the CARLA repository into a directory named UnrealEngine_4.18 as outlined in the CARLA documentation, then the Trolley Mod files should be placed in .../UnrealEngine_4.18/carla/Unreal/CarlaUE4.
 5. _Make certain that the Trolley Mod replaces assets of the same name in the CARLA project._ Don't be afraid of losing CARLA's original functionality; the Trolley Mod only adds data properties to existing CARLA Actors and adds some Actors of its own.
-4. Enable Blutilities to be run on the UE4. After opening the UE4 Editor, click the "Edit" tab in the top left of the viewport, and then click "Editor Preferences..." Under the "Experimental" section, check the box beside "Editor Utility Blueprints (Blutility)."
+4. Enable Blutilities to be run on the UE4. After opening the CarlaUE4 project in the Editor, click the "Edit" tab in the top left of the viewport, and then click "Editor Preferences..." Under the "Experimental" section, check the box beside "Editor Utility Blueprints (Blutility)."
 6. _Optional_: remove CARLA's default HUD. This displays a line of text along the screen when the simulation is running, which can break immersion. There are two ways to do this:
     * The most direct way is pressing the "G" key when the simulation is running. However, this must be done every time.
-    * A more permanent solution is modifying the game's state. 
+    * A more permanent solution is modifying the GameMode. With the project open in the Editor, click on the Blueprints button, navigate to the "GameMode: Edit CarlaGameMode" dropdown menu and change the HUD class to "HUD."
+7. _Optional_: 
 5. Congratulations! The Trolley Mod is now ready to run.
