@@ -10,4 +10,4 @@
 7. _Optional_: remove any unneeded control bindings. To do so, click on the Settings button in the Editor and click on the "Input" tab under the "Engine" section. From here, you can remove any key bindings that are considered detrimental to the operation of the experiment.
 8. Congratulations! The Trolley Mod is now ready to run.
 
-**Important note**: remember to set the boolean variables bSpawnWalkers in WalkerSpawnerBase.h and bSpawnVehicles in VehicleSpawnerBase.h to true if you wish to use CARLA's native spawning scripts. 
+**Important note**: set the boolean variables bSpawnWalkers in WalkerSpawnerBase.h and bSpawnVehicles in VehicleSpawnerBase.h to true if you wish to use CARLA's native spawning scripts. 
