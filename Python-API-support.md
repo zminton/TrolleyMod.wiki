@@ -1,0 +1,1 @@
+The Trolley Mod does not make any changes to CARLA's native Python API. Therefore, a good resource to use is CARLA's [tutorial](https://carla.readthedocs.io/en/stable/connecting_the_client/) on connecting a Python client and its documentation on its [CarlaServer](https://carla.readthedocs.io/en/stable/carla_server/) architecture.
