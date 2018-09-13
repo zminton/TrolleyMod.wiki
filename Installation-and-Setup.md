@@ -9,3 +9,5 @@
     * A more permanent solution is modifying the GameMode. With the project open in the Editor, click on the Blueprints button, navigate to the "GameMode: Edit CarlaGameMode" dropdown menu and change the HUD class to "HUD."
 7. _Optional_: remove any unneeded control bindings. To do so, click on the Settings button in the Editor and click on the "Input" tab under the "Engine" section. From here, you can remove any key bindings that are considered detrimental to the operation of the experiment.
 8. Congratulations! The Trolley Mod is now ready to run.
+
+**Important note**: remember to set the boolean variables bSpawnWalkers in WalkerSpawnerBase.h and bSpawnVehicles in VehicleSpawnerBase.h to true if you wish to use CARLA's native spawning scripts. 
