@@ -100,6 +100,13 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
     * Variables (none)
     * Inputs (none)
     * Outputs (none)
+7. _ValidLocation_: checks if a road section has the "Corner" Tag, and then it returns a boolean result that is true if the road does _not_ have this Tag (in other words, it is an acceptable place to spawn scenarios). The function also makes sure that there isn't another scenario within a certain radius of the desired road so spawning doesn't become too dense.
+    * Variables
+        * _IsValid (bool)_: true if a given road does not contain the "Corner" Tag, and otherwise false.
+    * Inputs
+        * _Road (StaticMeshActor object reference)_: the piece of road that is being analyzed for an acceptable spot to spawn a scenario.
+    * Outputs
+        * _GoodLocation (bool)_: returns true if the road isn't a corner and there isn't another scenario too close to the currently analyzed road.
 7. _VictimsDictBuild_: uses the WalkerSpawner and VehicleSpawner Actors in the level to find all the child classes of the Walker and CarlaWheeledVehicle classes stored in the UE4’s Content folder. A mapping is then created that associates the display name of these children with their class references in memory. StaticActors are mapped as well.
     * Variables
         * _Victims (Map of strings to Object class references)_: serves as a dictionary that maps the names of all possible victim Actors that can be spawned with their class references. It serves to match the names from the input substrings to their corresponding classes, if they exist.
