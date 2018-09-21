@@ -96,6 +96,10 @@ _Summary_: it analyzes a text input containing tuples (see Section 2 of Document
         * _Transform (Transform)_: the spatial coordinates desired for the Actor(s) to spawn at.
     * Outputs
         * _SpawnedVictims (Actor object reference array)_: the finial value of Actors after all victims have been spawned.
+7. _TagRoads_: adds a "Corner" Tag to roads with the "Road7" and "Road3" static meshes so the Blutility will avoid spawning scenarios there.
+    * Variables (none)
+    * Inputs (none)
+    * Outputs (none)
 7. _VictimsDictBuild_: uses the WalkerSpawner and VehicleSpawner Actors in the level to find all the child classes of the Walker and CarlaWheeledVehicle classes stored in the UE4’s Content folder. A mapping is then created that associates the display name of these children with their class references in memory. StaticActors are mapped as well.
     * Variables
         * _Victims (Map of strings to Object class references)_: serves as a dictionary that maps the names of all possible victim Actors that can be spawned with their class references. It serves to match the names from the input substrings to their corresponding classes, if they exist.
