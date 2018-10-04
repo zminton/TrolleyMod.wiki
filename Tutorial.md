@@ -11,7 +11,7 @@ First, it is important to understand how the Trolley Mod spawns object models in
 There are three types of objects that can be spawned automatically with the Trolley Mod: pedestrians, vehicles, and prop objects. These correspond to the Walker, the CarlaWheeledVehicle, and StaticActor classes respectively. The first two are native to the CARLA plugin, while StaticActor is a product of the Trolley Mod. The mod adjusts these classes so each class instance stores new information pertaining to it. All three classes share two variables: 
 
 1. TestNum: an integer that tracks what scenario is being run.
-2. GroupMemberNames: a delineated string that lumps together the names of all victims in the scenario that the class instance is a part of. It is formatted in the form of _Victim1^Victim2^Victim3_...
+2. GroupMemberNames: a delineated string that lumps together the names/properties of all victims in the scenario that the class instance is a part of. It is formatted in the form of _Victim1^Victim2^Victim3_...
 
 Walker Actors have additional information:
 
