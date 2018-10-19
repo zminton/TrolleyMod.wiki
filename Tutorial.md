@@ -75,7 +75,7 @@ The following images show what ScenarioGen will create in the Town1 map if the i
 
 # 4. Manual scenario creation
 
-After the ScenarioGen Blutility is run and the user still desires to add other scenarios in locations the script avoided, this can be done by manually placing Actors into the level manually. For a scenario to be “added” to the data retrieving script, a Target must be placed into the map first. 
+After the ScenarioGen Blutility is run and the user still desires to add other scenarios in locations the script avoided, this can be done by manually placing Actors into the level. For a scenario to be “added” to the data retrieving script, a Target must be placed into the map first. 
 
 Target Actors are children of the [TargetPoint](https://docs.unrealengine.com/en-us/Engine/Actors/TargetPoint) class; their purpose in the simulation is to pinpoint the location of the next scenario in the map, so the user’s car can automatically teleport from one scenario to the next or specify a certain scenario to run alone, depending on the set preferences (see Section 6). To place one in the map, type “Target” into the search bar under the “Modes” window in the UE4 Editor. An icon with “Target” should appear below the bar. 
 
