@@ -21,7 +21,7 @@ _Summary_: print the names of all Blueprint-generated child classes of Walker an
 
 # ScenarioGen
 
-_Summary_: it analyzes a text input containing tuples (see Section 2 of Documentation.odt) in order to initialize and construct multiple pairs of Actors or groups of Actors in the map. 
+_Summary_: it analyzes a text input containing tuples in order to initialize and construct multiple pairs of Actors or groups of Actors in the map. 
 
 #### Global Variables
 
